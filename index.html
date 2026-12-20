@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Y3 Stock · 讀者工具</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0B1220; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 56px 20px 64px; }
+  .kicker { margin: 0; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+  h1 { margin: 8px 0 0; font-size: 30px; line-height: 1.2; letter-spacing: -.01em; }
+  .sub { margin: 8px 0 0; font-size: 13px; color: rgba(255,255,255,.6); }
+  .grid { margin-top: 36px; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  a.card { display: flex; flex-direction: column; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); padding: 24px; text-decoration: none; color: inherit; transition: border-color .15s, background .15s; }
+  a.card:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.08); }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+  .name { font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .zh { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 2px; }
+  .tagline { margin: 16px 0 0; font-size: 14px; font-weight: 600; }
+  .points { margin: 12px 0 0; padding: 0; list-style: none; flex: 1; }
+  .points li { display: flex; gap: 8px; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,.7); margin-top: 6px; }
+  .points li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 7px; border-radius: 50%; background: rgba(255,255,255,.4); }
+  .open { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+  .arrow { transition: transform .15s; }
+  a.card:hover .arrow { transform: translateX(4px); }
+  .foot { margin-top: 32px; font-size: 11px; line-height: 1.7; color: rgba(255,255,255,.4); }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="kicker">y3stock · reader tools</p>
+      <h1>讀者工具</h1>
+      <p class="sub">三個工具，一個入口。選擇要打開的 app 即可。</p>
+    </header>
+
+    <section class="grid">
+      <a class="card" href="https://earningslens-y3stock.vercel.app/login">
+        <div class="head">
+          <img src="https://earningslens-y3stock.vercel.app/app-icon.png" alt="" />
+          <div>
+            <div class="name">EarningsLens</div>
+            <div class="zh">業績看板</div>
+          </div>
+        </div>
+        <p class="tagline" style="color:#2563EB">美股財報，一頁看清。</p>
+        <ul class="points">
+          <li>營收、EPS、現金流，全部有 YoY</li>
+          <li>對預期 Beat／Miss</li>
+          <li>收入來源：按業務／按產品／按地區</li>
+          <li>分析師目標價、10 個估值模型、法說會重點</li>
+          <li>首頁：未來 30 日業績日曆</li>
+        </ul>
+        <div class="open"><span>開啟</span><span class="arrow">→</span></div>
+      </a>
+
+      <a class="card" href="https://investment-masters-reader.vercel.app/login?switch=1">
+        <div class="head">
+          <img src="https://investment-masters-reader.vercel.app/icon.png" alt="" />
+          <div>
+            <div class="name">Master Letters</div>
+            <div class="zh">大師來信</div>
+          </div>
+        </div>
+        <p class="tagline" style="color:#FF9900">直接問大師原文。</p>
+        <ul class="points">
+          <li>48 封巴菲特股東信</li>
+          <li>167 篇 Howard Marks 備忘錄</li>
+          <li>1 封 Greg Abel 股東信</li>
+          <li>只根據原文回答，每句附引用</li>
+        </ul>
+        <div class="open"><span>開啟</span><span class="arrow">→</span></div>
+      </a>
+
+      <a class="card" href="https://dividend-y3stock.vercel.app/login">
+        <div class="head">
+          <img src="https://dividend-y3stock.vercel.app/icon.png" alt="" />
+          <div>
+            <div class="name">Dividend Evaluator</div>
+            <div class="zh">股息評估引擎</div>
+          </div>
+        </div>
+        <p class="tagline" style="color:#10B981">五步框架，壓力測試。</p>
+        <ul class="points">
+          <li>硬門檻一票否決</li>
+          <li>護城河與財務健康</li>
+          <li>DDM 估值與 100 分評分</li>
+          <li>EPS／現金流／利率滑桿壓力測試</li>
+          <li>現掃 39 檔熱門收息股</li>
+        </ul>
+        <div class="open"><span>開啟</span><span class="arrow">→</span></div>
+      </a>
+    </section>
+
+    <p class="foot">所有內容僅供研究與教育用途，不構成投資建議。</p>
+  </main>
+</body>
+</html>
