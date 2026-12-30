@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>心鏡 · 投資心理學與行為金融學</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Cpath d='M32 14c9 0 17 7 17 18s-8 18-17 18-17-7-17-18 8-18 17-18zm0 6c-6 0-11 5-11 12s5 12 11 12 11-5 11-12-5-12-11-12z' fill='%23F5C451'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FF8FB8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080D18; --bg2:#0E1729; --card:#111B2F; --card2:#16223A;
+    --line:rgba(255,255,255,.08); --ink:#E8EEF7; --dim:#93A2BA; --dim2:#6B7A93;
+    --gold:#F5C451; --blue:#6BA6FF; --green:#3ED598; --pink:#FF8FB8; --orange:#FF9F5A;
+    --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(107,166,255,.16), transparent 60%),
+    radial-gradient(900px 520px at 92% 4%, rgba(245,196,81,.11), transparent 55%),
+    var(--bg);
+    color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(8,13,24,.78);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;letter-spacing:.5px;font-size:16px}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#F5C451,#FF8FB8 55%,#6BA6FF);display:grid;place-items:center;color:#08101E;font-weight:900;font-size:13px}
+  nav{display:none;gap:16px;font-size:13px;color:var(--dim)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  @media(min-width:820px){nav{display:flex}}
+  .prog{font-size:12px;color:var(--gold);white-space:nowrap}
+  /* HERO */
+  .hero{padding:52px 0 28px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,196,81,.3);border-radius:999px;padding:4px 12px}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.2vw,50px);line-height:1.22;margin:16px 0 10px}
+  h1 em{font-style:normal;background:linear-gradient(120deg,#F5C451,#FF8FB8 50%,#6BA6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--dim);max-width:620px;font-size:15px;margin:0 0 20px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+  .pill{font-size:12px;color:var(--dim);border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:999px;padding:5px 12px}
+  /* SECTIONS */
+  section{padding:34px 0 8px}
+  .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+  h2{font-family:var(--serif);font-size:24px;margin:0;font-weight:900}
+  .sub{color:var(--dim2);font-size:12.5px;margin-top:3px}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .chip{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+  .chip.on{background:rgba(255,255,255,.09);color:var(--ink);border-color:rgba(255,255,255,.22)}
+  /* BIAS CARDS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+  .bcard{position:relative;background:linear-gradient(160deg,var(--card),#0D1626);border:1px solid var(--line);border-radius:15px;padding:15px 15px 13px;cursor:pointer;transition:.18s;text-align:left;width:100%;color:inherit;font-family:inherit}
+  .bcard:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.2);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .bcard .dot{position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%}
+  .bcard.read{border-color:rgba(62,213,152,.38)}
+  .cat{font-size:10.5px;letter-spacing:.12em;color:var(--dim2);text-transform:uppercase}
+  .bname{font-family:var(--serif);font-size:18px;font-weight:700;margin:5px 0 2px}
+  .ben{font-size:11px;color:var(--dim2)}
+  .bdef{font-size:12.5px;color:var(--dim);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* MODAL */
+  .mask{position:fixed;inset:0;background:rgba(4,8,16,.72);backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
+  .mask.on{display:flex}
+  .modal{width:100%;max-width:680px;background:linear-gradient(175deg,#152238,#0D1626);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);margin:auto}
+  .mh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .mname{font-family:var(--serif);font-size:26px;font-weight:900;margin:4px 0 0}
+  .close{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--dim);border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer;flex:0 0 auto}
+  .mgrp{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .lbl{font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:5px}
+  .mgrp p{margin:0;font-size:14px;color:#D3DDEC}
+  .src{font-size:11px;color:var(--dim2);margin-top:4px}
+  .qbox{background:rgba(107,166,255,.07);border:1px solid rgba(107,166,255,.22);border-radius:12px;padding:12px 14px;margin-top:8px}
+  .qbox .q{font-size:14px;color:#DCE8FA}
+  .reveal{margin-top:9px;font-size:12.5px;color:var(--green);display:none}
+  .btnline{margin-top:9px}
+  /* QUIZ */
+  .panel{background:linear-gradient(165deg,var(--card2),#0E1729);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .qmeta{font-size:11px;letter-spacing:.13em;color:var(--dim2);text-transform:uppercase}
+  .qq{font-family:var(--serif);font-size:20px;font-weight:700;margin:8px 0 14px}
+  .opt{display:block;width:100%;text-align:left;padding:13px 15px;margin-top:9px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-family:var(--sans);font-size:14.5px;cursor:pointer;transition:.15s}
+  .opt:hover{border-color:rgba(245,196,81,.5);background:rgba(245,196,81,.06)}
+  .opt.pick{border-color:var(--gold);background:rgba(245,196,81,.1)}
+  .bars{margin-top:6px}
+  .brow{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}
+  .brow .nm{flex:0 0 96px;color:var(--dim)}
+  .track{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#F5C451,#FF8FB8)}
+  .brow .n{flex:0 0 22px;text-align:right;color:var(--dim2);font-size:12px}
+  .res-note{font-size:13.5px;color:var(--dim);margin-top:14px}
+  .res-note b{color:var(--ink)}
+  /* SCENARIO */
+  .sgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:760px){.sgrid{grid-template-columns:1fr 1fr}}
+  .scard{background:linear-gradient(165deg,var(--card2),#0E1729);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .stitle{font-family:var(--serif);font-size:17.5px;font-weight:700;margin-bottom:8px}
+  .sbody{font-size:13.5px;color:var(--dim);margin-bottom:4px}
+  .sopt{display:block;width:100%;text-align:left;padding:11px 13px;margin-top:8px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-family:var(--sans);font-size:13.5px;cursor:pointer}
+  .sopt:hover{border-color:rgba(107,166,255,.5)}
+  .sopt.done{opacity:.55;cursor:default}
+  .sopt.good{border-color:rgba(62,213,152,.55);background:rgba(62,213,152,.08);opacity:1}
+  .sopt.bad{border-color:rgba(255,143,184,.45)}
+  .sexp{font-size:13px;color:#D3DDEC;background:rgba(255,255,255,.04);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 13px;margin-top:11px;display:none}
+  .sexp b{color:var(--gold)}
+  /* QUOTE */
+  .quote{background:radial-gradient(600px 220px at 20% 0%,rgba(245,196,81,.12),transparent 60%),linear-gradient(165deg,var(--card2),#0C1424);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .qtext{font-family:var(--serif);font-size:20px;line-height:1.55;font-weight:500}
+  .qby{font-size:13px;color:var(--gold);margin-top:12px}
+  .qmore{font-size:12px;color:var(--dim2);margin-top:16px}
+  footer{margin-top:36px;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--dim2);font-size:12px}
+  footer p{margin:5px 0}
+  .warn{color:#B9C6DA}
+  @media(max-width:520px){.hero{padding-top:34px}.mname{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="logo">心</span>心鏡 · 投資心理學</div>
+    <nav>
+      <a href="#biases">偏誤圖鑑</a><a href="#quiz">投資人格測驗</a><a href="#scenarios">情境模擬</a><a href="#quote">每日一句</a>
+    </nav>
+    <div class="prog" id="prog">已讀 0/16</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="kicker">Behavioral Finance · 互動初版</span>
+    <h1>你的決定，<br><em>有多少是自己的想法？</em></h1>
+    <p class="lead">金錢決策的最大敵人不是市場，而是我們自己的心理。這裡用 16 個偏誤、1 個測驗、5 個情境，幫你在 3 分鐘內認出自己最常見的投資心理陷阱。</p>
+    <div class="stats">
+      <span class="pill">16 個偏誤卡</span>
+      <span class="pill">8 題人格測驗</span>
+      <span class="pill">5 個情境模擬</span>
+      <span class="pill">全部為教育用途</span>
+    </div>
+  </section>
+
+  <section id="biases">
+    <div class="hd">
+      <div><h2>偏誤圖鑑</h2><div class="sub">點開任何一張卡：定義、經典實驗、市場例子、自我檢查、對策</div></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="hd"><div><h2>投資人格測驗</h2><div class="sub">8 題，約 90 秒；結果會告訴你最可能受哪三種偏誤影響</div></div></div>
+    <div class="panel" id="quizPanel"></div>
+  </section>
+
+  <section id="scenarios">
+    <div class="hd"><div><h2>情境模擬</h2><div class="sub">選一個你會做的決定，即時看它背後是哪一種偏誤</div></div></div>
+    <div class="sgrid" id="sgrid"></div>
+  </section>
+
+  <section id="quote">
+    <div class="hd"><div><h2>每日一句</h2><div class="sub">按一下換一句</div></div></div>
+    <div class="quote">
+      <div class="qtext" id="qtext"></div>
+      <div class="qby" id="qby"></div>
+      <div class="qmore"><button class="chip" id="qnext">換一句</button></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="warn"><b>免責聲明：</b>本頁為投資教育內容，不構成投資建議、要約或推薦，也不提供個別證券的分析或買賣建議。</p>
+    <p>參考來源：Kahneman &amp; Tversky (1979) 前景理論；Tversky &amp; Kahneman (1974) 錨定；Odean (1998) 處置效應；Thaler (1985) 心理帳戶；Taleb《黑天鵝》；Munger〈人類誤判心理學〉；Montier《行為投資學》；Housel《致富心態》。</p>
+    <p>© 2026 Y3 Stock · 心鏡 投資心理學（初版原型）</p>
+  </footer>
+</div>
+
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+
+<script>
+const CATS = { emotion:["情緒", "#FF8FB8"], cognitive:["認知", "#6BA6FF"], decision:["決策", "#F5C451"], social:["群體", "#3ED598"] };
+
+const BIASES = [
+ {id:"loss",cat:"emotion",name:"損失規避",en:"Loss Aversion",
+  def:"損失帶來的痛苦，約為同等金額收益所帶來快感的兩倍；人為了避開損失，往往做出不理性的決定。",
+  exp:"Kahneman 與 Tversky（1979）擲硬幣實驗：輸了要賠 $100，要贏多少你才肯玩？多數人要求至少 $200 才願意。",
+  ex:"一隻股票賺 5% 就急著賣，跌 20% 卻死抱不放，只因「未賣就未蝕」。",
+  check:["你是否曾因為不想承認虧損，而坐視公司基本面轉差？","把買入價拿走，只問：今天我會用這個價錢買它嗎？如果不會，就該認真考慮賣出。"],
+  fix:"以目前價值而非買入價思考；買入前先寫下賣出條件。"},
+ {id:"over",cat:"cognitive",name:"過度自信",en:"Overconfidence",
+  def:"高估自己的知識、預測能力與控制力。",
+  exp:"經典研究問司機：「你的駕駛技術是否高於平均？」約 90% 的人舉手——數字上不可能。",
+  ex:"一項研究顯示交易越頻繁的投資者，淨回報越低（Odean, 1999），因為每次交易都自認掌握資訊優勢。",
+  check:["過去一年，你試過三次以上「因為新資料而改變原本判斷」嗎？","如果沒有，要小心：可能是一直在找理由支持原有看法。"],
+  fix:"每次買賣都寫下理由，事後對照；用「幾成機會」代替「一定」。"},
+ {id:"confirm",cat:"cognitive",name:"確認偏誤",en:"Confirmation Bias",
+  def:"只搜集、只記得支持自己看法的資訊，忽略相反證據。",
+  exp:"Wason（1960）2-4-6 實驗：受試者不斷測試符合自己假設的例子，很少主動找反例。",
+  ex:"買入之後只讀看好文章，把不利消息當作「短期噪音」。",
+  check:["你上一次主動找反對你持倉的資料，是何時？","如果答不出，你可能正處於只聽好話的狀態——可以試著寫下「這隻股票會跌的一大理由」。"],
+  fix:"買入前寫下「什麼情況我會錯」；刻意閱讀最強的反方意見。"},
+ {id:"anchor",cat:"cognitive",name:"錨定效應",en:"Anchoring",
+  def:"過度依賴最先見到的數字（買入價、IPO 價、目標價）作為判斷基準。",
+  exp:"Tversky 與 Kahneman（1974）：先轉出 10 或 65，再估非洲國家佔聯合國比例——估價會跟著轉盤數字走。",
+  ex:"「等股價回到家鄉 $100 我就賣」——即使現價 $70 已低於成本，仍覺得「未蝕」。",
+  check:["你上一次的決定，有多少是因為「買入價」，而不是因為公司值幾錢？","試著把成本欄遮住，看一次你的組合，會否有不同的感覺？"],
+  fix:"只跟估值與機會成本比較；把買入價從畫面中遮住。"},
+ {id:"dispo",cat:"emotion",name:"處置效應",en:"Disposition Effect",
+  def:"傾向賣出賺錢的股票、留住蝕錢的股票。",
+  exp:"Shefrin 與 Statman（1985）提出；Odean（1998）用一萬個證券帳戶證實：投資者賣出贏家的比率明顯高於賣出輸家。",
+  ex:"組合裡「表現好的那隻」總是被賣掉，「蝕錢的那隻」一留幾年。",
+  check:["你組合中持有最久的一隻，是否同時是虧損最多的一隻？","若是，賣出決定可能一直受成本價影響，而與公司前景無關。"],
+  fix:"賣出只看前景，不看成本；每季問一次「如果今天重新建倉，我會買這些嗎？」"},
+ {id:"herd",cat:"social",name:"從眾行為",en:"Herd Behavior",
+  def:"因為很多人這樣做，就跟着做，跳過獨立分析。",
+  exp:"Asch（1951）從眾實驗：即使答案明顯錯誤，仍有約 75% 人至少一次跟隨群體的錯誤答案。",
+  ex:"2000 年科網股、2021 年迷因股、AI 熱潮：身邊人賺錢，帶着錯失恐懼（FOMO）進場。",
+  check:["你上一次買入，是因為朋友、社交媒體，還是自己的研究？","如果沒有人知道你在買，你還會買嗎？"],
+  fix:"買入前問一句：如果沒有人知道我在買，我還會買嗎？"},
+ {id:"recency",cat:"cognitive",name:"近因偏誤",en:"Recency Bias",
+  def:"把近期發生的事，當成未來會重複發生。",
+  exp:"投資者常以過去一至三年回報推測未來；Shiller 的長期研究顯示，高估值之後的長期回報往往偏低。",
+  ex:"去年升 40% 的基金今年被追捧；去年跌 30% 的市場，今年無人問津。",
+  check:["你對未來的預期，主要是基於最近半年，還是十年週期？","試著找同一資產過去 20 年的回報分佈，感受會很不一樣。"],
+  fix:"看長週期數據；把「過去表現」與「未來回報」分開。"},
+ {id:"sunk",cat:"decision",name:"沉沒成本",en:"Sunk Cost Fallacy",
+  def:"因為已經投入了金錢、時間，而繼續投入更不理性的決定。",
+  exp:"Arkes 與 Blumer（1985）：買了 $100 滑雪團票的人，即使天氣惡劣、身體不適，仍然會去，只因為不想浪費。",
+  ex:"已跌 30% 仍然加倉「攤平」，讓單一持倉越陷越深。",
+  check:["如果你今天空倉，你還會買入這一隻嗎？","如果不會，那麼你繼續持有，只是為了「對得起」之前的自己。"],
+  fix:"已投入的成本與未來決策無關；只比較邊際成本與回報。"},
+ {id:"mental",cat:"decision",name:"心理帳戶",en:"Mental Accounting",
+  def:"把錢分門別類（花紅、股息、本金），作出不一致的決定。",
+  exp:"Thaler（1985）：收到 $500 花紅的人，比收到同等金額薪金的人，更大機會買奢侈品。",
+  ex:"把股息當成「免費錢」亂買高風險股，卻不敢動用本金。",
+  check:["「收股息」與「賣出部分股票」拿到同額現金，你的處理方式有分別嗎？","在財務上，兩者其實沒有分別。"],
+  fix:"所有錢同一看待；以總資產比例思考。"},
+ {id:"outcome",cat:"cognitive",name:"結果偏誤",en:"Outcome Bias",
+  def:"用結果的好壞，判斷決策的對錯。",
+  exp:"Baron 與 Hershey（1988）：同樣的決定，假如結果好，給的分數會高得多。",
+  ex:"朋友買細價股贏了大錢，被說成「有眼光」；輸了才說「衝動」。",
+  check:["你讚賞一個投資決定，是因為過程合理，還是因為結果賺錢？","好運氣可以讓壞決定看起來很好。"],
+  fix:"決策時先寫下期望值與風險；事後檢討過程，而不是結果。"},
+ {id:"hindsight",cat:"cognitive",name:"後見之明",en:"Hindsight Bias",
+  def:"事後覺得「我早就知道會這樣」。",
+  exp:"Fischhoff（1975）：在知道結果之後，人會高估自己當初能預測到的機會率。",
+  ex:"「2008 年我早就知道會爆」——但當時大多數人仍然看多。",
+  check:["你能否找到自己當時的記錄或對話？","如果找不到，這份「我早就知道」很可能只是記憶重寫。"],
+  fix:"寫投資日誌，保留當時的判斷與情緒。"},
+ {id:"narr",cat:"cognitive",name:"敘事謬誤",en:"Narrative Fallacy",
+  def:"偏好一個動聽、有因果的故事，多於統計事實。",
+  exp:"Taleb 在《黑天鵝》指出：人讀故事會自動補上因果，遠比面對隨機數據舒服。",
+  ex:"「這隻股因為 AI 會十倍增長」——聽起來很有道理，但沒有任何可驗證的數字。",
+  check:["你持有它的理由，是數字，還是故事？","試著寫出「它會跌一半」的完整故事，看看是否同樣說得通。"],
+  fix:"要求數字與可被推翻的假設；對完美故事提高警覺。"},
+ {id:"status",cat:"decision",name:"現狀偏誤",en:"Status Quo Bias",
+  def:"寧願保持現狀，避免改變帶來的不安。",
+  exp:"Samuelson 與 Zeckhauser（1988）：在多數選擇題中，受試者傾向維持預設選項，即使改變明顯更好。",
+  ex:"長期持有公司發的股票期權，任由資產 100% 集中在單一股票。",
+  check:["你現在持有的，是「最好的選擇」還是「最舒服的選擇」？","如果今天重新開始，你會買進這些嗎？"],
+  fix:"定期問：如果重新開始，我會買這些嗎？"},
+ {id:"avail",cat:"cognitive",name:"可得性偏誤",en:"Availability Heuristic",
+  def:"容易想起的例子（新聞、他人經歷）被當成更常見、更可能。",
+  exp:"Tversky 與 Kahneman（1973）：問受試者英文中以 r 開頭的詞多，還是第三個字母是 r 的詞多——多數人答前者，其實後者更多。",
+  ex:"股市大跌後，人人都覺得風險很高，因而錯過低位；因為記憶太新鮮。",
+  check:["你對風險的判斷，有多少來自新聞？","試著用長期數據計算實際頻率，而不是憑感覺。"],
+  fix:"用長期資料與實際頻率；把新聞當成其中一個資料點，而不是結論。"},
+ {id:"endow",cat:"emotion",name:"稟賦效應",en:"Endowment Effect",
+  def:"一旦擁有，就會覺得它的價值比市場更高。",
+  exp:"Knetsch（1989）：收到馬克杯的人，要求的賣出價明顯高於未擁有者的出價。",
+  ex:"自己持有的股票，總覺得比市場更值錢，捨不得賣。",
+  check:["如果你從未持有它，你會覺得它值一樣的價錢嗎？","擁有會改變你的估價錯覺。"],
+  fix:"以「無偏見買家」的角度看自己的持倉。"},
+ {id:"home",cat:"social",name:"本土偏誤",en:"Home Bias",
+  def:"過度投資在自己熟悉的國家或行業。",
+  exp:"French 與 Poterba（1991）發現：全球投資者持有本國股票的比例，遠高於本國市值佔全球的比例。",
+  ex:"香港投資者的組合 90% 是港股，即使港股只佔全球市值幾個百分點。",
+  check:["你的組合有多少集中同一地區或同一行業？","熟悉並不等於安全；集中反而是風險來源。"],
+  fix:"以全球市值做分散參考；定期檢查地域與行業集中度。"}
+];
+
+const QUIZ = [
+ {q:"買入的股票跌了 20%，公司基本因素未變，你最可能：",opts:[["馬上賣掉，怕再跌下去","loss"],["再加倉一筆，拉低平均成本","sunk"]]},
+ {q:"朋友說他三個月賺了一倍，你最可能：",opts:[["立刻研究那隻股票，準備跟入","herd"],["看看就算，照自己原本的計劃","-"]]},
+ {q:"你平時怎樣看關於持倉的資訊？",opts:[["專門找支持自己看法的分析","confirm"],["兩邊都看，特別留意反方意見","-"]]},
+ {q:"你會在哪種情況賣出一隻股票？",opts:[["賺到 10% 就走","dispo"],["蝕到某個價就止蝕","-"]]},
+ {q:"看完公司一份亮麗的年度報告，你會：",opts:[["對自己的判斷更有信心，考慮加倉","over"],["拿年報數字回來跟自己原本的估值比較","-"]]},
+ {q:"去年某基金升了 40%，你覺得：",opts:[["今年應該都會繼續好","recency"],["要看長期週期與估值","-"]]},
+ {q:"你以 $100 買入，現價 $70，你心裏面想：",opts:[["等到回家鄉 $100 就賣","anchor"],["重新評估：現價是否仍值得持有？","-"]]},
+ {q:"跟朋友談到投資，你最常講：",opts:[["自己賺錢的交易經驗","over"],["蝕錢的教訓與當時的判斷","-"]]}
+];
+const TRAITS = {loss:"損失規避",sunk:"沉沒成本",herd:"從眾行為",confirm:"確認偏誤",dispo:"處置效應",over:"過度自信",recency:"近因偏誤",anchor:"錨定效應"};
+
+const SCENARIOS = [
+ {t:"跌了兩成，怎麼辦？",b:"你以 $100 買入，現價 $80，公司財報沒有轉差，行業前景亦未變。",
+  o:[["賣掉，不想再看到虧損","這是最典型的<b>損失規避</b>：我們痛恨承認失敗，寧願先賣走再算。賣出本身不是錯，但要問：是基於基本因素變差，還是只是因為那 $20 的心理痛？",false],
+     ["加倉「攤平」，拉低平均成本","平均成本只是數字遊戲，這就是<b>沉沒成本謬誤</b>。真正要問：以現價計，這筆錢的機會成本是否值得？",false],
+     ["重新評估：以 $80 計，風險回報是否仍然吸引？","這是最理性的第三步。把買入價從決策中拿走，只問「今天我會買嗎？」",true]]},
+ {t:"同事三個月賺一半",b:"身邊人炫耀某隻股三個月升 50%，你未做功課。",
+  o:[["先買一些，跟隨大隊","這可能是<b>從眾行為</b>與<b>錯失恐懼（FOMO）</b>。如果沒有人知道你在買，你還會買嗎？",false],
+     ["不理會，但研究他的邏輯是否有根據","好奇是好事；分辨「他幸運」與「他有無優勢」，是最重要的一步。",true],
+     ["借錢加注，趁勢追","這可能是<b>從眾行為</b>與<b>過度自信</b>的組合。別人的回報率不會變成你的優勢。",false]]},
+ {t:"花紅到手",b:"公司發了 10,000 元花紅，你會：",
+  o:[["當「意外之財」，用來買高風險股","這就是<b>心理帳戶</b>：同一筆錢，貼上「花紅」標籤後就被當成可以亂花的錢。",false],
+     ["跟其他錢一樣處理，按整體資產配置決定","正確做法：錢沒有標籤，只有機會成本。",true],
+     ["全部放定期，覺得先安全","保守無問題，但請留意是否屬於<b>現狀偏誤</b>——只是想避開決定，而不是真的分析過。",false]]},
+ {t:"熱門新股上市",b:"一隻市盈率 40 倍的新股上市，媒體日日報道，人人認購。",
+  o:[["立即認購，因為多人看好","這可能是<b>從眾行為</b>與<b>可得性偏誤</b>：新聞多不等於回報高。",false],
+     ["先看招股書，與同行估值及歷史新股表現比較","正確：用數據代替熱鬧，寧可錯過，不要誤中。",true],
+     ["因為風險高，完全不做任何研究","避開也是一種決定，但可能是<b>可得性偏誤</b>（近期新聞造成）或<b>現狀偏誤</b>。可以只撥一小部分研究，不用全買。",false]]},
+ {t:"基金跑輸大市",b:"你持有的基金今年跑輸指數 20%，但三年期仍然領先。",
+  o:[["即刻換馬，怕它再差","這是<b>近因偏誤</b>：最近一年表現被放大。",false],
+     ["先查策略有沒有變：經理、風格、持倉有否改變","正確：先分辨「策略失效」還是「短期落後」，才決定。",true],
+     ["再跌就加注，拉低平均價","要小心這是否<b>沉沒成本</b>再現。",false]]}
+];
+
+const QUOTES = [
+ ["我們對損失的感受，比同等收益強烈得多。","Daniel Kahneman · 前景理論"],
+ ["投資者最大的敵人，往往是他自己。","Benjamin Graham"],
+ ["你不可能靠所有人都知道的事，賺取超額回報。","Howard Marks"],
+ ["理財的成功，不在於知識，而在於行為。","Morgan Housel"],
+ ["投資者最大的問題，是他們太想證明自己對。","James Montier"],
+ ["我們很容易把運氣誤認為實力。","Nassim Nicholas Taleb"],
+ ["泡沫，是由故事推動的。","Robert Shiller"],
+ ["金錢最值得投資的地方，是你自己的頭腦。","Charlie Munger"],
+ ["把決策與結果分開：好結果不等於好決策。","Annie Duke"]
+];
+
+/* ---------- state ---------- */
+const KEY="xj_progress_v1";
+let st = {read:[], quiz:null};
+try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) st={...st,...s}; }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+const $=s=>document.querySelector(s);
+
+function paintProgress(){
+  $("#prog").textContent = "已讀 " + st.read.length + "/16";
+}
+
+/* ---------- bias grid ---------- */
+let filter="all";
+function renderFilters(){
+  const f=[["all","全部"],["emotion","情緒"],["cognitive","認知"],["decision","決策"],["social","群體"]];
+  $("#filters").innerHTML=f.map(([k,label])=>`<button class="chip ${filter===k?"on":""}" data-f="${k}">${label}</button>`).join("");
+  $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderFilters();renderGrid();});
+}
+function renderGrid(){
+  const list=BIASES.filter(b=>filter==="all"||b.cat===filter);
+  $("#grid").innerHTML=list.map(b=>{
+    const c=CATS[b.cat]; const read=st.read.includes(b.id);
+    return `<button class="bcard ${read?"read":""}" data-id="${b.id}">
+      <span class="dot" style="background:${c[1]}"></span>
+      <div class="cat">${c[0]}</div>
+      <div class="bname">${b.name}</div>
+      <div class="ben">${b.en}</div>
+      <div class="bdef">${b.def}</div>
+    </button>`;
+  }).join("");
+  $("#grid").querySelectorAll(".bcard").forEach(el=>el.onclick=()=>openBias(el.dataset.id));
+}
+function openBias(id){
+  const b=BIASES.find(x=>x.id===id); if(!b) return;
+  if(!st.read.includes(id)){ st.read.push(id); save(); paintProgress(); renderGrid(); }
+  const c=CATS[b.cat];
+  $("#modal").innerHTML = `
+    <div class="mh">
+      <div><div class="cat" style="color:${c[1]}">${c[0]} · ${b.en}</div><div class="mname">${b.name}</div></div>
+      <button class="close" id="mclose">×</button>
+    </div>
+    <div class="mgrp"><div class="lbl">它是甚麼</div><p>${b.def}</p></div>
+    <div class="mgrp"><div class="lbl">經典實驗</div><p>${b.exp}</p></div>
+    <div class="mgrp"><div class="lbl">市場例子</div><p>${b.ex}</p></div>
+    <div class="mgrp">
+      <div class="lbl">自我檢查</div>
+      <div class="qbox"><div class="q">${b.check[0]}</div>
+        <div class="btnline"><button class="chip" id="mreveal">看提示</button></div>
+        <div class="reveal" id="mrev">${b.check[1]}</div>
+      </div>
+    </div>
+    <div class="mgrp"><div class="lbl">對策</div><p>${b.fix}</p></div>`;
+  $("#mask").classList.add("on");
+  $("#mclose").onclick=()=>$("#mask").classList.remove("on");
+  $("#mreveal").onclick=()=>{ const r=$("#mrev"); r.style.display="block"; $("#mreveal").style.display="none"; };
+}
+$("#mask").onclick=e=>{ if(e.target.id==="mask") $("#mask").classList.remove("on"); };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#mask").classList.remove("on"); });
+
+/* ---------- quiz ---------- */
+let qi=0, picks=[];
+function renderQuiz(){
+  const p=$("#quizPanel");
+  if(qi<QUIZ.length){
+    const item=QUIZ[qi];
+    p.innerHTML=`<div class="qmeta">問題 ${qi+1} / ${QUIZ.length}</div>
+      <div class="qq">${item.q}</div>
+      ${item.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join("")}`;
+    p.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      b.classList.add("pick");
+      const t=item.opts[+b.dataset.i][1]; if(t!=="-") picks.push(t);
+      setTimeout(()=>{ qi++; renderQuiz(); }, 220);
+    });
+  } else {
+    const counts={};
+    Object.keys(TRAITS).forEach(k=>counts[k]=0);
+    picks.forEach(t=>{ counts[t]=(counts[t]||0)+1; });
+    const max=Math.max(1,...Object.values(counts));
+    const order=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const top=order.filter(x=>x[1]>0).slice(0,3);
+    st.quiz={counts,at:Date.now()}; save();
+    p.innerHTML=`<div class="qmeta">測驗結果</div>
+      <div class="qq">${top.length?`你最可能受「${top.map(x=>TRAITS[x[0]]).join("」「")}」影響`:"你的答案相當平衡"}</div>
+      <div class="bars">${Object.entries(TRAITS).map(([k,label])=>{
+        const n=counts[k]||0;
+        return `<div class="brow"><span class="nm">${label}</span><span class="track"><span class="fill" style="width:${Math.round(n/max*100)}%"></span></span><span class="n">${n}</span></div>`;
+      }).join("")}</div>
+      <div class="res-note"><b>解讀：</b>這不是診斷，只是一個起點。留意自己次數最高的兩項，下次做投資決定前，先問自己一條對應的問題（在「偏誤圖鑑」可點開細看）。</div>
+      <div class="btnline"><button class="chip" id="qagain">再測一次</button></div>`;
+    $("#qagain").onclick=()=>{ qi=0; picks=[]; renderQuiz(); };
+  }
+}
+
+/* ---------- scenarios ---------- */
+function renderScenarios(){
+  $("#sgrid").innerHTML=SCENARIOS.map((s,si)=>`
+    <div class="scard">
+      <div class="stitle">${s.t}</div>
+      <div class="sbody">${s.b}</div>
+      ${s.o.map((o,oi)=>`<button class="sopt" data-s="${si}" data-o="${oi}">${o[0]}</button>`).join("")}
+      <div class="sexp" id="sexp${si}"></div>
+    </div>`).join("");
+  $("#sgrid").querySelectorAll(".sopt").forEach(b=>b.onclick=()=>{
+    const si=+b.dataset.s, oi=+b.dataset.o;
+    const sc=SCENARIOS[si];
+    const card=b.closest(".scard");
+    card.querySelectorAll(".sopt").forEach(x=>{x.classList.add("done"); x.disabled=true;});
+    b.classList.add(sc.o[oi][2]?"good":"bad");
+    const e=$("#sexp"+si);
+    e.innerHTML=`<b>${sc.o[oi][2]?"✓ 較理性的做法":"背後可能是："}</b> ${sc.o[oi][1]}`;
+    e.style.display="block";
+  });
+}
+
+/* ---------- quote ---------- */
+let qidx=Math.floor(Math.random()*QUOTES.length);
+function renderQuote(){ const q=QUOTES[qidx]; $("#qtext").textContent="「"+q[0]+"」"; $("#qby").textContent="— "+q[1]; }
+$("#qnext").onclick=()=>{ qidx=(qidx+1)%QUOTES.length; renderQuote(); };
+
+renderFilters(); renderGrid(); paintProgress(); renderQuiz(); renderScenarios(); renderQuote();
+</script>
+</body>
+</html>
