@@ -107,6 +107,19 @@
   .qtext{font-family:var(--serif);font-size:20px;line-height:1.55;font-weight:500}
   .qby{font-size:13px;color:var(--gold);margin-top:12px}
   .qmore{font-size:12px;color:var(--dim2);margin-top:16px}
+
+  .pgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:760px){.pgrid{grid-template-columns:1fr 1fr}}
+  .pcard{position:relative;text-align:left;background:linear-gradient(160deg,#13233C,#0D1626);border:1px solid var(--line);border-radius:15px;padding:16px;cursor:pointer;transition:.18s;width:100%;color:inherit;font-family:inherit}
+  .pcard:hover{transform:translateY(-2px);border-color:rgba(245,196,81,.35)}
+  .pnum{position:absolute;top:14px;right:16px;font-family:var(--serif);font-size:22px;font-weight:900;color:rgba(245,196,81,.22)}
+  .ptitle{font-family:var(--serif);font-size:18px;font-weight:700;margin:2px 0 2px}
+  .pen{font-size:11px;color:var(--dim2);letter-spacing:.04em}
+  .pone{font-size:13px;color:var(--dim);margin-top:7px}
+  .chk{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-top:8px;cursor:pointer;font-size:13.5px;background:rgba(255,255,255,.02)}
+  .chk.on{border-color:rgba(62,213,152,.45);background:rgba(62,213,152,.07)}
+  .chk .box{flex:0 0 18px;width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:12px;color:#08101E;margin-top:1px}
+  .chk.on .box{background:var(--green);border-color:var(--green)}
   footer{margin-top:36px;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--dim2);font-size:12px}
   footer p{margin:5px 0}
   .warn{color:#B9C6DA}
@@ -118,7 +131,7 @@
   <div class="wrap bar">
     <div class="brand"><span class="logo">心</span>心鏡 · 投資心理學</div>
     <nav>
-      <a href="#biases">偏誤圖鑑</a><a href="#quiz">投資人格測驗</a><a href="#scenarios">情境模擬</a><a href="#quote">每日一句</a>
+      <a href="#biases">偏誤圖鑑</a><a href="#quiz">投資人格測驗</a><a href="#scenarios">情境模擬</a><a href="#principles">正確理念</a><a href="#quote">每日一句</a>
     </nav>
     <div class="prog" id="prog">已讀 0/40</div>
   </div>
@@ -133,6 +146,7 @@
       <span class="pill">40 個偏誤卡</span>
       <span class="pill">8 題人格測驗</span>
       <span class="pill">5 個情境模擬</span>
+      <span class="pill">12 條正確投資理念</span>
       <span class="pill">全部為教育用途</span>
     </div>
   </section>
@@ -153,6 +167,18 @@
   <section id="scenarios">
     <div class="hd"><div><h2>情境模擬</h2><div class="sub">選一個你會做的決定，即時看它背後是哪一種偏誤</div></div></div>
     <div class="sgrid" id="sgrid"></div>
+  </section>
+
+
+  <section id="principles">
+    <div class="hd"><div><h2>正確投資理念</h2><div class="sub">偏誤是「會犯的錯」；這裡是 12 條可以練好的原則。點開看理由與做法。</div></div></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="panel" style="margin-top:14px">
+      <div class="qmeta">投資前六問</div>
+      <div class="qq" style="margin-bottom:6px">開始之前，先檢查自己準備好未</div>
+      <div id="checklist"></div>
+      <div class="res-note" id="chkres"></div>
+    </div>
   </section>
 
   <section id="quote">
@@ -580,12 +606,127 @@ function renderScenarios(){
   });
 }
 
+
+/* ---------- principles ---------- */
+const PRINCIPLES = [
+ {t:"先定配置，後選個股",en:"Asset allocation first",
+  one:"先決定股／債／現金比例，再選個別股票或基金。",
+  why:"研究普遍顯示，長期回報差異的大部分來自資產配置，而非揀股或入市時機（Brinson 等，1986）。",
+  how:"寫下你的目標與年期，再定一個自己可以肯定承受的比例；之後每年只微調，不因新聞大改。",
+  bias:"herd"},
+ {t:"分散，讓自己不會全軍覆沒",en:"Diversification",
+  one:"單一股票或單一行業的上限，是風險管理的核心。",
+  why:"Markowitz（1952）指出：相關性低的資產組合，可以在同樣回報下降低波動。",
+  how:"設單一股票上限（例如 5%）；跨行業、跨地區；不要把全部雞蛋放在自己任職的公司。",
+  bias:"home"},
+ {t:"長期持有，讓複利工作",en:"Long-term compounding",
+  one:"減少交易頻率，讓時間成為你的朋友。",
+  why:"交易成本、稅務與時機錯誤會長期侵蝕回報（Odean 研究亦發現多交易者回報更低）。",
+  how:"每年檢查一次組合；只用長期資金投資；把「等一等」變成預設動作。",
+  bias:"myopic"},
+ {t:"成本是唯一確定的東西",en:"Costs matter",
+  one:"費用、稅項與交易成本，是每個人都可以控制的。",
+  why:"Bogle 指出：長期而言，管理費的差異會直接從回報中扣走。",
+  how:"比較管理費、稅務安排、買賣差價；少數的主動交易往往比高費用更傷。",
+  bias:"over"},
+ {t:"安全邊際",en:"Margin of safety",
+  one:"以低於價值的價格買入，為錯誤留空間。",
+  why:"Graham《智慧型投資者》：預測一定有誤，安全邊際可以吸收錯誤。",
+  how:"用多種估值方法（倍數、現金流）取區間，再打折買入；沒有價格優勢就不買。",
+  bias:"anchor"},
+ {t:"能力圈——只投自己懂的",en:"Circle of competence",
+  one:"只買能清楚解釋它點樣賺錢、為何有優勢的公司。",
+  why:"Buffett 與 Munger 反覆強調：知道邊界，比圈子有幾大更重要。",
+  how:"寫下你懂什麼行業、不懂什麼；對不熟的，寧願不買或只買小量。",
+  bias:"fam"},
+ {t:"以機率思考，不以預言思考",en:"Think in probabilities",
+  one:"所有看法都要附一個機率，不是「一定」。",
+  why:"Kahneman 與 Tetlock 的研究：以機率思考的人，判斷更準確也更有反省能力。",
+  how:"寫三個情境（好／基本／壞）及機率；做「事前驗屍」：假設一年後蝕錢，寫下原因。",
+  bias:"outcome"},
+ {t:"紀律與再平衡",en:"Discipline & rebalancing",
+  one:"用規則代替情緒；偏離目標比例就再平衡。",
+  why:"再平衡強制你在低點買入、在高點減倉，減少情緒化決定。",
+  how:"每年或偏離 ±5% 時再平衡一次；定期定額自動執行。",
+  bias:"status"},
+ {t:"永遠有應急錢，不用槓桿",en:"Emergency fund, no leverage",
+  one:"讓自己在任何時候都不必被迫賣出。",
+  why:"被迫賣出＝最差的時機；現金與低槓桿是長期投資的底氣。",
+  how:"6 個月開支的現金；不借錢投資；不用保證金。",
+  bias:"loss"},
+ {t:"寫投資日誌，分開決策與結果",en:"Investment journal",
+  one:"買賣前寫下理由；事後只評過程，不評結果。",
+  why:"「結果偏誤」與「認知失調」會令我們把運氣當能力，日誌是解藥。",
+  how:"每次買賣記錄：理由、期望值、什麼情況我會錯、當時情緒。",
+  bias:"disco"},
+ {t:"不貪「保證回報」的便宜",en:"Beware guaranteed returns",
+  one:"如果聽起來好得難以置信，通常就是不要信的。",
+  why:"回報越高，風險越高（或詐騙）；承諾「保本高息」最常出事。",
+  how:"查牌照（SFC 公開名冊）、查資金去向、不簽急迫的「限時」文件。",
+  bias:"authority"},
+ {t:"先想目標，不是先想跑贏大市",en:"Goals before benchmarks",
+  one:"投資是為了達成你的人生目標，不是為了打敗別人。",
+  why:"目標導向投資（Goals-based investing）：回報的意義是能否支持你的計劃，而非比較。",
+  how:"寫下三個目標與期限（退休、置業、教育）；定期檢視是否仍可達到。",
+  bias:"herd"}
+];
+
+const CHECKS = [
+ "我有至少 6 個月生活費的應急現金",
+ "這筆投資的錢，5 年內不會用到",
+ "我沒有用槓桿、信用卡或借錢投資",
+ "如果我持有的股票跌 50%，我可以不恐慌賣出",
+ "我寫得出買入理由，以及什麼情況我會認錯",
+ "虧損不會影響我的生活質素或睡眠"
+];
+
+function openPrinciple(i){
+  const p=PRINCIPLES[i]; if(!p) return;
+  const b=BIASES.find(x=>x.id===p.bias);
+  $("#modal").innerHTML=`<div class="mh">
+      <div><div class="cat" style="color:var(--gold)">原則 ${i+1} · ${p.en}</div><div class="mname">${p.t}</div></div>
+      <button class="close" id="mclose">×</button></div>
+    <div class="mgrp"><div class="lbl">一句話</div><p>${p.one}</p></div>
+    <div class="mgrp"><div class="lbl">為什麼</div><p>${p.why}</p></div>
+    <div class="mgrp"><div class="lbl">怎樣做</div><p>${p.how}</p></div>
+    ${b?`<div class="mgrp"><div class="lbl">對應偏誤</div><p><a href="#" id="tobias" style="color:var(--blue);text-decoration:underline">${b.name}（${b.en}）</a></p></div>`:""}`;
+  $("#mask").classList.add("on");
+  $("#mclose").onclick=()=>$("#mask").classList.remove("on");
+  const tb=$("#tobias"); if(tb) tb.onclick=(ev)=>{ev.preventDefault(); $("#mask").classList.remove("on"); openBias(p.bias); if(!st.read.includes(p.bias)){} };
+}
+
+function renderPrinciples(){
+  $("#pgrid").innerHTML=PRINCIPLES.map((p,i)=>`
+    <button class="pcard" data-p="${i}">
+      <span class="pnum">${String(i+1).padStart(2,"0")}</span>
+      <div class="pen">${p.en}</div>
+      <div class="ptitle">${p.t}</div>
+      <div class="pone">${p.one}</div>
+    </button>`).join("");
+  $("#pgrid").querySelectorAll(".pcard").forEach(el=>el.onclick=()=>openPrinciple(+el.dataset.p));
+}
+
+function renderChecklist(){
+  if(!Array.isArray(st.chk)) st.chk=CHECKS.map(()=>false);
+  $("#checklist").innerHTML=CHECKS.map((c,i)=>`
+    <div class="chk ${st.chk[i]?"on":""}" data-i="${i}">
+      <span class="box">${st.chk[i]?"✓":""}</span><span>${c}</span>
+    </div>`).join("");
+  $("#checklist").querySelectorAll(".chk").forEach(el=>el.onclick=()=>{
+    const i=+el.dataset.i; st.chk[i]=!st.chk[i]; save(); renderChecklist();
+  });
+  const n=st.chk.filter(Boolean).length;
+  $("#chkres").innerHTML = n===CHECKS.length
+    ? `六項全部通過：你已具備長線投資的基礎條件。記得，這只是開始——偏誤仍然是每個人都會犯的。`
+    : `已準備 <b>${n}/6</b>。未準備好的項目，先處理它們再增加投資比重；比揀中一隻十倍股更重要。`;
+}
+
 /* ---------- quote ---------- */
 let qidx=Math.floor(Math.random()*QUOTES.length);
 function renderQuote(){ const q=QUOTES[qidx]; $("#qtext").textContent="「"+q[0]+"」"; $("#qby").textContent="— "+q[1]; }
 $("#qnext").onclick=()=>{ qidx=(qidx+1)%QUOTES.length; renderQuote(); };
 
-renderFilters(); renderGrid(); paintProgress(); renderQuiz(); renderScenarios(); renderQuote();
+renderFilters(); renderGrid(); paintProgress(); renderQuiz(); renderScenarios(); renderPrinciples(); renderChecklist(); renderQuote();
 </script>
 </body>
 </html>
