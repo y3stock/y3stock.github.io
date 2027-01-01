@@ -53,8 +53,8 @@
   #backtop.on{opacity:1;pointer-events:auto}
 
   /* ── hero ── */
-  .hero{padding:70px 26px 46px;border-bottom:1px solid var(--rule)}
-  @media(max-width:640px){.hero{padding:44px 18px 32px}}
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--rule);margin-bottom:34px}
+  @media(max-width:640px){.hero{padding:34px 0 26px;margin-bottom:26px}}
   .kicker{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700}
   .kicker:before{content:"";width:34px;height:1px;background:var(--accent);display:inline-block}
   h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.6vw,62px);line-height:1.28;letter-spacing:.01em;margin:22px 0 18px}
@@ -178,7 +178,9 @@
 </header>
 
 <main id="top">
-  <div class="wrap hero">
+  <div class="wrap">
+    <section id="biases" class="tabpane">
+      <div class="hero">
     <div class="kicker">投資心理學 · 行為金融學</div>
     <h1>你的決定，<br>有多少是<span>自己的想法</span>？</h1>
     <p class="lead">金錢決策最大的敵人不是市場，而是我們自己的心理。40 張偏誤卡、一個測驗、五個情境，還有一套可以練的原則——讓你認出自己最常見的投資心理陷阱，再用正確的方法取代它。</p>
@@ -189,10 +191,7 @@
       <li><b>12</b><span>條正確理念</span></li>
       <li><b>6</b><span>項投資前檢查</span></li>
     </ul>
-  </div>
-
-  <div class="wrap">
-    <section id="biases" class="tabpane">
+      </div>
       <div class="sec-head"><span class="idx">01</span><div><h2>偏誤圖鑑</h2><div class="sub">點開任一張卡：定義、經典實驗、市場例子、自我檢查與對策。</div></div></div>
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
@@ -777,12 +776,7 @@ function showTab(id, scroll=true){
   $("#tabs").querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.tab===id));
   const act=$("#tabs").querySelector(".tab.on");
   if(act && $("#tabs").scrollWidth > $("#tabs").clientWidth){ $("#tabs").scrollLeft = Math.max(0, act.offsetLeft - 24); }
-  if(scroll){
-    const el=document.getElementById(id);
-    const head=document.querySelector("header.top").getBoundingClientRect().height;
-    const y=el.getBoundingClientRect().top+window.scrollY-head-8;
-    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
-  }
+  if(scroll){ window.scrollTo({top:0,behavior:"smooth"}); }
   if(history.replaceState) history.replaceState(null,"","#"+id);
 }
 const _bt=document.getElementById("backtop");
