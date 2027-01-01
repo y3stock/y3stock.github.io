@@ -39,6 +39,19 @@
   .prog{font-size:11.5px;color:var(--muted);white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}
   #pbar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0;transition:width .35s ease}
 
+
+  /* ── section tabs ── */
+  .tabs{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--rule);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:11px 14px 10px;font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:.02em}
+  .tab .n{font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:var(--faint);margin-right:6px;font-weight:500}
+  .tab:hover{color:var(--ink)}
+  .tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  #backtop{position:fixed;right:20px;bottom:22px;z-index:50;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:10px 16px;font-size:12px;letter-spacing:.06em;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 6px 20px rgba(18,22,28,.22)}
+  #backtop.on{opacity:1;pointer-events:auto}
+
   /* ── hero ── */
   .hero{padding:70px 26px 46px;border-bottom:1px solid var(--rule)}
   @media(max-width:640px){.hero{padding:44px 18px 32px}}
@@ -156,10 +169,11 @@
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="seal">心</span><span class="w">心鏡<em>Mind Lens</em></span></a>
     <nav>
-      <a href="#biases">偏誤圖鑑</a><a href="#quiz">投資人格測驗</a><a href="#scenarios">情境模擬</a><a href="#principles">正確理念</a><a href="#quote">每日一句</a>
+      <a href="#biases" data-tab="biases">偏誤圖鑑</a><a href="#quiz" data-tab="quiz">投資人格測驗</a><a href="#scenarios" data-tab="scenarios">情境模擬</a><a href="#principles" data-tab="principles">正確理念</a><a href="#quote" data-tab="quote">每日一句</a>
     </nav>
     <div class="prog" id="prog">已讀 0/40</div>
   </div>
+  <div class="wrap tabs" id="tabs"></div>
   <div id="pbar"></div>
 </header>
 
@@ -178,23 +192,23 @@
   </div>
 
   <div class="wrap">
-    <section id="biases">
+    <section id="biases" class="tabpane">
       <div class="sec-head"><span class="idx">01</span><div><h2>偏誤圖鑑</h2><div class="sub">點開任一張卡：定義、經典實驗、市場例子、自我檢查與對策。</div></div></div>
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
     </section>
 
-    <section id="quiz">
+    <section id="quiz" class="tabpane">
       <div class="sec-head"><span class="idx">02</span><div><h2>投資人格測驗</h2><div class="sub">8 題，約 90 秒。結果會指出你最可能受哪三種偏誤影響。</div></div></div>
       <div class="panel" id="quizPanel"></div>
     </section>
 
-    <section id="scenarios">
+    <section id="scenarios" class="tabpane">
       <div class="sec-head"><span class="idx">03</span><div><h2>情境模擬</h2><div class="sub">選一個你會做的決定，即時看它背後是哪一種偏誤。</div></div></div>
       <div class="sgrid" id="sgrid"></div>
     </section>
 
-    <section id="principles">
+    <section id="principles" class="tabpane">
       <div class="sec-head"><span class="idx">04</span><div><h2>正確投資理念</h2><div class="sub">偏誤是「會犯的錯」；這裡是 12 條可以練好的原則。點開看理由與做法。</div></div></div>
       <div class="pgrid" id="pgrid"></div>
       <div class="panel" style="margin-top:16px">
@@ -205,7 +219,7 @@
       </div>
     </section>
 
-    <section id="quote">
+    <section id="quote" class="tabpane">
       <div class="sec-head"><span class="idx">05</span><div><h2>每日一句</h2><div class="sub">按一下換一句。</div></div></div>
       <div class="quote">
         <div class="qtext" id="qtext"></div>
@@ -222,6 +236,7 @@
   </div>
 </main>
 
+<button id="backtop" aria-label="回到頂部">↑ 回到頂部</button>
 <div class="mask" id="mask"><div class="modal" id="modal"></div></div>
 
 <script>
@@ -748,12 +763,45 @@ function renderChecklist(){
     : `已準備 <b>${n}/6</b>。未準備好的項目，先處理它們再增加投資比重；比揀中一隻十倍股更重要。`;
 }
 
+
+/* ---------- section tabs ---------- */
+const TABS = [["biases","01","偏誤圖鑑"],["quiz","02","投資人格測驗"],["scenarios","03","情境模擬"],["principles","04","正確投資理念"],["quote","05","每日一句"]];
+function renderTabs(){
+  $("#tabs").innerHTML = TABS.map(([id,n,label])=>`<button class="tab ${id===st.tab?"on":""}" data-tab="${id}"><span class="n">${n}</span>${label}</button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+}
+function showTab(id, scroll=true){
+  if(!TABS.some(t=>t[0]===id)) id="biases";
+  st.tab=id; save();
+  document.querySelectorAll(".tabpane").forEach(sec=>sec.classList.toggle("on", sec.id===id));
+  $("#tabs").querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.tab===id));
+  const act=$("#tabs").querySelector(".tab.on");
+  if(act && $("#tabs").scrollWidth > $("#tabs").clientWidth){ $("#tabs").scrollLeft = Math.max(0, act.offsetLeft - 24); }
+  if(scroll){
+    const el=document.getElementById(id);
+    const head=document.querySelector("header.top").getBoundingClientRect().height;
+    const y=el.getBoundingClientRect().top+window.scrollY-head-8;
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+  }
+  if(history.replaceState) history.replaceState(null,"","#"+id);
+}
+const _bt=document.getElementById("backtop");
+if(_bt){
+  window.addEventListener("scroll",()=>{ _bt.classList.toggle("on", window.scrollY>700); },{passive:true});
+  _bt.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+}
+
 /* ---------- quote ---------- */
 let qidx=Math.floor(Math.random()*QUOTES.length);
 function renderQuote(){ const q=QUOTES[qidx]; $("#qtext").textContent="「"+q[0]+"」"; $("#qby").textContent="— "+q[1]; }
 $("#qnext").onclick=()=>{ qidx=(qidx+1)%QUOTES.length; renderQuote(); };
 
 renderFilters(); renderGrid(); paintProgress(); renderQuiz(); renderScenarios(); renderPrinciples(); renderChecklist(); renderQuote();
+// 開頁：依 hash → localStorage 記住的 tab → 預設偏誤圖鑑
+const _hash=(location.hash||"").replace("#","");
+renderTabs();
+showTab(TABS.some(t=>t[0]===_hash) ? _hash : (st.tab||"biases"), false);
+document.querySelectorAll("header nav a[data-tab]").forEach(a=>a.addEventListener("click",(e)=>{ e.preventDefault(); showTab(a.dataset.tab); }));
 </script>
 </body>
 </html>
